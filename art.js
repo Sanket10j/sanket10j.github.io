@@ -24,60 +24,6 @@ function setup(canvas,w,h){
  }
  return {ctx,dot,path,gradient};
 }
-const hero=document.getElementById('wave');
-function wave(){
- const mobile=matchMedia('(max-width:670px)').matches;
- const {ctx,dot,path,gradient}=setup(hero,850,mobile?510:630);
- const dark=document.documentElement.classList.contains('dark');
- const random=randomSequence(490);
- if(mobile)ctx.translate(0,-60);
- const blue=dark?'#79baff':'#1752ef';
- const mesh=gradient(50,300,830,270,dark?['#a2dfff','#37beff','#4870ff','#81a3ff']:['#7698ff','#468dff','#1448ee','#2756f9']);
- const grid=dark?'#7daaff24':'#547bc31c';
- for(let x=56;x<870;x+=72)path([[x,0],[x,635]],grid,.85);
- for(let y=30;y<635;y+=72)path([[0,y],[860,y]],grid,.85);
- for(let x=56;x<850;x+=72)for(let y=30;y<635;y+=72)dot(x,y,1.45,blue+'40');
- for(let i=0;i<520;i++){
-   let x=50+random()*820,y=65+random()*490;
-   ctx.globalAlpha=random()*.42*gauss((y-318)/220);
-   dot(x,y,.45+random()*1.55,blue);
- }
- ctx.globalAlpha=1;
- // Project a grid of height samples into receding rows.
- function point(u,v){
-   const x=850*u+152*(v-.5);
-   const z=79*gauss((u-.27)/.136)*gauss((v-.27)/.45)
-     +216*gauss((u-.66+.13*(v-.46))/.152)*gauss((v-.41)/.38)
-     +97*gauss((u-.985)/.19)*gauss((v-.82)/.46)
-     -72*gauss((u-.36)/.16)*gauss((v-.80)/.31)
-     +32*sin(10*u+5*v);
-   return [x,233+229*v-z+23*sin(6*u-3*v)];
- }
- for(let i=0;i<=94;i++){
-   const v=i/94;
-   const points=[];
-   for(let j=-18;j<=190;j++)points.push(point(j/171,v));
-   ctx.globalAlpha=.15+.36*gauss((v-.45)/.29);
-   path(points,mesh,.74);
-   ctx.globalAlpha=.55+.45*gauss((v-.51)/.36);
-   points.forEach(([x,y],j)=>{if(i%2===0)dot(x,y,.85+.43*v,mesh)});
- }
- for(let i=-14;i<=190;i++){
-   ctx.globalAlpha=.16;path(Array.from({length:95},(_,k)=>point(i/171,k/94)),mesh,.73);
- }
- ctx.globalAlpha=1;
- for(const [u,v,dy] of [[.24,.28,-72],[.4,.77,91],[.53,.28,-100],[.67,.41,-53],[.815,.60,105],[.92,.28,-92]]){
-   let [x,y]=point(u,v);
-   ctx.setLineDash([3.4,4]);path([[x,y],[x,y+dy]],blue+'85',1.15);ctx.setLineDash([]);
-   dot(x,y+dy,2.5,blue);
-   dot(x,y,11,blue+'22');dot(x,y,10,blue+'68',true);
-   dot(x,y,6,'#fff');dot(x,y,4.3,blue);
- }
- for(let i=0;i<86;i++){
-   let [x,y]=point(random(),random());y+=(random()-.5)*140;
-   dot(x,y,.8+random()*2,blue+'9a');
- }
-}
 const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
 function card(canvas,index){
  if(!canvas.clientWidth)return;
@@ -140,7 +86,6 @@ function card(canvas,index){
  }
 }
 const canvases=[...document.querySelectorAll('.art canvas')];
-const observer=new ResizeObserver(entries=>entries.forEach(({target})=>target===hero?wave():card(target,canvases.indexOf(target))));
-[hero,...canvases].forEach(c=>observer.observe(c));
-addEventListener('palette',wave);
+const observer=new ResizeObserver(entries=>entries.forEach(({target})=>card(target,canvases.indexOf(target))));
+canvases.forEach(c=>observer.observe(c));
 })();
