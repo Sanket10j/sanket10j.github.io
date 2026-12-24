@@ -34,9 +34,14 @@ const projects=[...document.querySelectorAll('article[data-type]')];
 $('.filters').hidden=false;
 function selectFilter(type){
   filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===type));
-  projects.forEach(project=>project.hidden=type!=='all'&&project.dataset.type!==type);
+  projects.forEach(project=>project.hidden=type!=='all'&&!project.dataset.type.split(' ').includes(type));
 }
-filters.forEach(b=>b.onclick=()=>selectFilter(b.dataset.filter));
+filters.forEach(b=>b.onclick=()=>{
+  selectFilter(b.dataset.filter);
+  const count=projects.filter(p=>!p.hidden).length;
+  $('#projectCount').textContent=count+' project'+(count===1?'':'s')+' shown for '+b.textContent;
+  if(location.hash!=='#projects') history.replaceState(null,'','#projects');
+});
 function showLinkedProject(hash){
   const project=projects.find(p=>'#'+p.id===hash);
   if(!project)return;

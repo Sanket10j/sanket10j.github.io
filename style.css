@@ -162,3 +162,10 @@ footer{font-size:.85rem;flex-wrap:wrap;gap:13px}footer span{width:100%}
 @media(max-width:470px){.logo{font-size:0}.logo b{font-size:1rem}.wrap{width:89%}}
 @media(max-width:380px){.button{padding:0 10px}.hero{padding-top:16px}.social{gap:14px}.email{gap:4px}.filters{gap:3px}.filters button{padding:7px 10px}.quick a{gap:12px}.intro .actions{gap:7px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.request{margin-left:18px}
+.projects summary{cursor:pointer}
+.projects p strong{color:var(--blue)}
+@media(max-width:960px){.request{display:flex;width:fit-content;margin:8px 0 0}.filters{gap:3px}.filters button{padding:7px 11px}}
+@media(max-width:525px){.filters{display:grid;grid-template-columns:auto auto;gap:5px;width:100%}.filters button{border:1px solid var(--line);font-size:.94rem;padding:7px 8px}.filters button[aria-pressed=true]{border-color:var(--blue)}}

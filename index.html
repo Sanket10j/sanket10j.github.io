@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sanket M. Chaudhary | Forecasting &amp; Applied Machine Learning</title>
-<meta name="description" content="Sanket M. Chaudhary, machine learning researcher in Gandhinagar, India. Time-series forecasting, uncertainty quantification, applied ML, projects and résumé.">
+<title>Sanket M. Chaudhary | Machine Learning, Forecasting &amp; Healthcare AI</title>
+<meta name="description" content="Explore Sanket M. Chaudhary’s ML projects in classification, document processing, time-series forecasting and healthcare AI. See code, results and résumé.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{if(localStorage.getItem("colorMode")==="dark")document.documentElement.classList.add("dark")}catch{}</script>
-<script defer src="portfolio.js?v=2"></script>
-<script defer src="art.js?v=2"></script>
+<script defer src="portfolio.js?v=3"></script>
+<script defer src="art.js?v=3"></script>
 <link rel="canonical" href="https://sanket10j.github.io/">
-<meta property="og:title" content="Sanket M. Chaudhary | Forecasting &amp; Applied Machine Learning">
-<meta property="og:description" content="Explore my work in time-series forecasting, uncertainty quantification and multimodal machine learning.">
+<meta property="og:title" content="Sanket M. Chaudhary | Machine Learning, Forecasting &amp; Healthcare AI">
+<meta property="og:description" content="Machine learning projects with code and results, from document analysis and forecasting to medical image classification.">
 <meta property="og:url" content="https://sanket10j.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sanket10j.github.io/avatar.webp">
@@ -48,9 +48,9 @@
 <div class="intro">
 <div class="location"><svg><use href="#pin"/></svg>Gandhinagar, India</div>
 <h1>Hi, I’m <span>Sanket<svg viewBox="0 0 260 28" preserveAspectRatio="none" aria-hidden="true"><path d="M3 19Q105 -3 257 13Q114 7 11 25Z" fill="currentColor" stroke="none"/></svg></span>.</h1>
-<div class="role">Time-series forecasting &amp; applied ML</div>
-<p>I’m a machine learning researcher at <strong>Dhirubhai Ambani University</strong>. I build models that forecast blood glucose and study how to tell when a prediction is reliable.</p>
-<div class="actions"><a class="button primary" href="Sanket-Chaudhary-Resume.pdf" target="_blank" rel="noopener"><svg><use href="#file"/></svg>View résumé</a><a href="#projects" class="button">Explore projects</a></div>
+<div class="role">Applied machine learning</div>
+<p>I build and test models for <strong>images, text and sensor data</strong>. I’ve automated document processing, improved the reliability of glucose forecasts and compared algorithms for medical image classification.</p>
+<div class="actions"><a class="button primary" href="Sanket-Chaudhary-Resume.pdf?v=20261224" target="_blank" rel="noopener"><svg><use href="#file"/></svg>View résumé</a><a href="#projects" class="button">Explore projects</a></div>
 <div class="social"><a href="https://github.com/Sanket10j"><svg><use href="#git"/></svg>GitHub</a><a href="https://www.linkedin.com/in/sanket-judal-5b109a205/"><svg><use href="#linkedin"/></svg>LinkedIn</a><a href="mailto:sanketjudal@gmail.com"><svg><use href="#mail"/></svg>Email</a></div>
 </div>
 <div class="portrait" aria-hidden="true">
@@ -66,20 +66,28 @@
 </svg></div></div>
 <div class="wrap quick">
 <a href="#experience"><svg><use href="#work"/></svg><div><small>Current role</small><b>Project Manager, ML Research</b></div></a>
-<a href="#resistance"><svg><use href="#paper"/></svg><div><small>First-author poster</small><b>ACM IKDD CODS 2026</b></div></a>
-<a href="#education"><svg><use href="#school"/></svg><div><small>PG Diploma in Bioinformatics</small><b>2nd in class · GTU</b></div></a>
+<a href="#skills"><svg><use href="#paper"/></svg><div><small>Core tools</small><b>Python · PyTorch · SQL</b></div></a>
+<a href="#education"><svg><use href="#school"/></svg><div><small>PG Informatics</small><b>2nd in class · GTU</b></div></a>
 </div>
 </section>
 <section id="projects" class="block"><div class="wrap">
-<div class="sectionhead"><h2>Selected projects</h2><div class="filters" role="group" aria-label="Filter projects" hidden><button data-filter="all" aria-pressed="true">All</button><button data-filter="forecast" aria-pressed="false">Forecasting</button><button data-filter="ml" aria-pressed="false">Applied ML</button></div></div>
+<div class="sectionhead"><h2>Selected projects</h2><div class="filters" role="group" aria-label="Filter projects" hidden><button data-filter="all" aria-pressed="true">All</button><button data-filter="ml" aria-pressed="false">ML algorithms</button><button data-filter="forecast" aria-pressed="false">Forecasting</button><button data-filter="health" aria-pressed="false">Healthcare AI</button></div></div>
+<p class="sr" id="projectCount" role="status"></p>
 <div class="projects">
-<article id="glucose" data-type="forecast"><div class="art" aria-hidden="true"><canvas></canvas></div>
-<div><div class="category">Time-series forecasting</div><h3>How certain is a blood glucose forecast?</h3>
-<p>A glucose monitor gives a reading every few minutes. I use a patient’s recent readings to forecast what happens next and estimate a range of plausible values at each horizon.</p>
+<article id="documents" data-type="ml"><div class="art" aria-hidden="true"><canvas data-art="4"></canvas></div>
+<div><div class="category">Computer vision &amp; language</div><h3>From legal PDFs and videos to searchable text</h3>
+<p>At Claw Legaltech, I automated the extraction, translation and summarization of legal PDFs. I also built a video summarizer that captures text shown on screen as well as what people say.</p>
+<div class="tags"><span>OCR</span><span>Whisper</span><span>Hugging Face</span></div>
+<details><summary>Pipeline details</summary><p>For documents, I turned regional-language PDFs into English summaries and saved the results as structured CSV records. For videos, I combined Whisper transcripts with text recognized in individual frames so the summary could include details that speakers never read aloud.</p></details>
+<a class="code" href="https://github.com/Sanket10j/PDF-Documents-Extraction-translation-Multimodal-Video-Summarization-Pipelines"><svg><use href="#git"/></svg>View code</a>
+</div></article>
+<article id="glucose" data-type="forecast health"><div class="art" aria-hidden="true"><canvas data-art="0"></canvas></div>
+<div><div class="category">Time-series forecasting</div><h3>Glucose forecasting and risk alerts</h3>
+<p>I changed how a Transformer learns from forecast errors and estimates uncertainty at each horizon. Together, these changes reduced <strong>average calibration error by 57%</strong> compared with the original model in my experiments. I also saw fewer false alarms for high and low glucose.</p>
 <div class="tags"><span>Transformers</span><span>Quantile regression</span><span>Conformal calibration</span></div>
-<details><summary>Explore the research</summary>
-<p>I built multi-horizon forecasts that account for differences between patients. I compared evidential regression, Monte Carlo dropout, deep ensembles, quantile loss and tube loss to estimate uncertainty.</p>
-<p>A wide interval can cover most readings while offering little precision. I examine both coverage and interval width, then use rolling and adaptive conformal calibration to adjust the intervals as new readings arrive.</p>
+<details><summary>Model details</summary>
+<p>The original Gaussian mixture model used a shared variance across forecast horizons. I let the model learn a variance for each horizon and combined joint and per-horizon negative log-likelihood in the training loss.</p>
+<p>I compared the proportion of readings inside each prediction interval with the width of that interval. This helped me distinguish useful uncertainty estimates from intervals that simply covered a very wide range.</p>
 <div class="demo"><label for="horizon">Illustrative forecast <output for="horizon">30 minutes</output></label>
 <svg viewBox="0 0 360 118" role="img" aria-label="Example forecast with a shaded prediction interval that widens over time">
 <path d="M4 20H355M4 62H355M4 104H355" stroke="currentColor" opacity=".13" stroke-width="1"/>
@@ -88,51 +96,48 @@
 <path d="M133 7V112" stroke="currentColor" opacity=".45" stroke-dasharray="3 4"/><circle id="end" r="4" fill="currentColor"/></svg>
 <input id="horizon" type="range" min="15" max="60" value="30" step="5" aria-label="Forecast horizon in minutes">
 <small>Move the slider to see how the shaded range can widen over longer horizons. This example uses simulated readings.</small></div>
-<p>I’m also studying how to turn a forecast distribution into a probability of low glucose. This work is for research use only.</p></details>
+<p>The alert logic uses the forecast probability of low or high glucose. The example above illustrates uncertainty and does not represent clinical performance.</p></details>
+<a class="code" href="https://github.com/Sanket10j/Uncertainty_Aware_Glucose_Forecasting" title="Only collaborators can open this repository"><svg><use href="#git"/></svg>Private repository</a>
+<a class="code request" href="mailto:sanketjudal@gmail.com?subject=Glucose%20forecasting%20code%20access"><svg><use href="#mail"/></svg>Request code access</a>
 </div></article>
-<article id="resistance" data-type="ml"><div class="art" aria-hidden="true"><canvas></canvas></div>
-<div><div class="category">Graph learning</div><h3>Predicting antimicrobial resistance</h3>
-<p>I studied how a model can use patterns in bacterial genomes to predict resistance and identify features that may help explain its predictions.</p>
-<div class="tags"><span>Graph neural networks</span><span>Feature fusion</span><span>Interpretability</span></div>
-<details><summary>Explore the research</summary><p>I combined two sources of information in a graph neural network and examined which features influenced the model’s predictions. The resulting candidates need independent validation before they can be considered biomarkers.</p><p>ACM IKDD CODS 2026 selected this work for a first-author poster.</p></details></div></article>
-<article id="alzheimers" data-type="ml"><div class="art" aria-hidden="true"><canvas></canvas></div>
-<div><div class="category">Multimodal learning</div><h3>Alzheimer’s classification with MRI and genetics</h3>
-<p>I combined brain scans and genetic variants from the Alzheimer’s Disease Neuroimaging Initiative to study how much each data source contributes to classification.</p>
+<article id="alzheimers" data-type="ml health"><div class="art" aria-hidden="true"><canvas data-art="2"></canvas></div>
+<div><div class="category">Multimodal learning</div><h3>Comparing classifiers for Alzheimer’s disease</h3>
+<p>I compared random forests and XGBoost with a neural network that learns how much weight to give MRI scans and genetic data for each prediction.</p>
 <div class="tags"><span>3D ResNet</span><span>MONAI</span><span>XGBoost</span><span>SHAP</span></div>
-<details><summary>Explore the research</summary><p>I fine-tuned a MedicalNet 3D ResNet-10 to extract MRI features and used PLINK, principal component analysis and an autoencoder to represent genetic variants.</p><p>I compared random forests and XGBoost on combined features with a gated model that learns the weight of each input. I also used FastSurfer to study brain structure and explored SHAP and Grad-CAM to interpret predictions.</p></details>
+<details><summary>Model details</summary><p>I fine-tuned a MedicalNet 3D ResNet-10 to extract MRI features and used PLINK, principal component analysis and an autoencoder to represent genetic variants.</p><p>I tested these approaches on data from the Alzheimer’s Disease Neuroimaging Initiative. I used FastSurfer to study brain structure and explored SHAP and Grad-CAM to see which inputs influenced the predictions.</p></details>
 <a class="code" href="https://github.com/Sanket10j/Multimodal-MRI-Genetic-Fusion-for-Early-Alzheimer-s-Detection"><svg><use href="#git"/></svg>View code</a>
 </div></article>
-<article id="dissertation" data-type="ml"><div class="art" aria-hidden="true"><canvas></canvas></div>
-<div><div class="category">Transfer learning</div><h3>Combining ultrasound and mammography</h3>
-<p>For my postgraduate dissertation, I compared two ways of classifying breast cancer from paired images. One model combines image features. The other combines predictions.</p>
+<article id="resistance" data-type="ml health"><div class="art" aria-hidden="true"><canvas data-art="1"></canvas></div>
+<div><div class="category">Graph learning</div><h3>Predicting antimicrobial resistance</h3>
+<p>I compared graph classifiers and examined which features influenced their predictions. This work was selected for a first-author poster at ACM IKDD CODS 2026.</p>
+<div class="tags"><span>Graph neural networks</span><span>Feature fusion</span><span>Interpretability</span></div>
+<details><summary>Model details</summary><p>I used feature attribution to examine model behavior. An important feature can help explain a prediction, but it needs independent validation before it can be considered a biomarker.</p></details>
+<a class="code" href="https://github.com/Sanket10j/amr-unitig-graphs"><svg><use href="#git"/></svg>View code</a></div></article>
+<article id="dissertation" data-type="ml health"><div class="art" aria-hidden="true"><canvas data-art="3"></canvas></div>
+<div><div class="category">Transfer learning</div><h3>Breast cancer classification across imaging methods</h3>
+<p>I tested whether a classifier should combine ultrasound and mammography features before making a prediction or combine the predictions of two separate models.</p>
 <div class="tags"><span>RadImageNet</span><span>Convolutional networks</span></div>
-<details><summary>Explore the research</summary><p>I fine-tuned networks pretrained on medical images and tested transfer learning on separate ultrasound and thermal imaging datasets. I presented the work as a poster at CDBBI 2025.</p></details>
+<details><summary>Model details</summary><p>I fine-tuned networks pretrained on medical images and tested transfer learning on separate ultrasound and thermal imaging datasets. I presented the work as a poster at CDBBI 2025.</p></details>
 <a class="code" href="https://github.com/Sanket10j/Multimodal-Breast-Cancer-Classification-with-Medical-Based-Transfer-Learning"><svg><use href="#git"/></svg>View code</a>
-</div></article>
-<article id="documents" data-type="ml"><div class="art" aria-hidden="true"><canvas></canvas></div>
-<div><div class="category">Applied AI</div><h3>Summarizing legal documents and videos</h3>
-<p>At Claw Legaltech, I built tools that translate and summarize regional-language PDFs and bring spoken words and on-screen text together in one video summary.</p>
-<div class="tags"><span>OCR</span><span>Whisper</span><span>Hugging Face</span></div>
-<details><summary>Explore the workflow</summary><p>The document pipeline extracts text, translates it into English, summarizes it and writes the results to CSV. The video pipeline transcribes speech with Whisper and combines the transcript with text extracted from frames.</p></details>
-<a class="code" href="https://github.com/Sanket10j/PDF-Documents-Extraction-translation-Multimodal-Video-Summarization-Pipelines"><svg><use href="#git"/></svg>View code</a>
 </div></article>
 </div></div></section>
 <section id="experience" class="block"><div class="wrap split">
 <h2>Experience</h2><div class="timeline">
-<article><div class="date">March 2026 – Present</div><h3>Project Manager, Machine Learning Research</h3><strong>Dhirubhai Ambani University · Gandhinagar</strong><p>I work on Bio-AI for OneHealth, funded by the Government of Gujarat’s Department of Science and Technology. My research covers uncertainty in glucose forecasts and graph learning for antimicrobial resistance prediction.</p></article>
+<article><div class="date">March 2026 – Present</div><h3>Project Manager, Machine Learning Research</h3><strong>Dhirubhai Ambani University · Gandhinagar</strong><p>I develop forecasting and classification models for Bio-AI for OneHealth. I compare model architectures, test changes to training objectives and evaluate how often predictions lead to false alarms. The project is funded by the Government of Gujarat’s Department of Science and Technology.</p></article>
 <article><div class="date">January 2026 · Volunteer</div><h3>Data Analyst</h3><strong>SMVS Swaminarayan Hospital · Gandhinagar</strong><p>I supported efforts to collect and analyze hospital data for day-to-day clinical operations.</p></article>
-<article><div class="date">April – August 2025</div><h3>Computer Vision Intern</h3><strong>Claw Legaltech · Ahmedabad</strong><p>I automated legal document extraction and translation, then built a video summarizer that combines visual and audio information.</p></article>
-<article><div class="date">December 2024 – March 2025</div><h3>Machine Learning Research Intern</h3><strong>Design Innovation Centre, GTU Hub · Ahmedabad</strong><p>I investigated how to combine MRI scans and genetic variants for Alzheimer’s classification under Dr. Neelesh Sharma of IIT Gandhinagar.</p></article>
+<article><div class="date">April – August 2025</div><h3>Computer Vision Intern</h3><strong>Claw Legaltech · Ahmedabad</strong><p>I connected OCR, translation and speech recognition tools to process multilingual PDFs and videos. The outputs included structured document records and combined video summaries.</p></article>
+<article><div class="date">December 2024 – March 2025</div><h3>Machine Learning Research Intern</h3><strong>Design Innovation Centre, GTU Hub · Ahmedabad</strong><p>I built an end-to-end classification pipeline for imaging and genetic data. I fine-tuned a 3D convolutional network, trained ensemble models and compared ways of combining inputs under Dr. Neelesh Sharma of IIT Gandhinagar.</p></article>
 </div></div></section>
 <section id="skills" class="block"><div class="wrap split">
 <h2>Technical skills</h2><dl>
-<dt>Forecasting and uncertainty</dt><dd>Time-series modeling, multi-horizon forecasting, quantile regression, deep ensembles, evidential regression and conformal calibration</dd>
-<dt>Applied machine learning</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, PyTorch Geometric, XGBoost, Hugging Face, MONAI and OpenCV</dd>
-<dt>Programming and analysis</dt><dd>Python, SQL, R, Bash, NumPy, pandas, Matplotlib and Seaborn</dd>
-<dt>Development tools</dt><dd>Git, Docker, Jupyter, Google Colab and AWS fundamentals</dd>
+<dt>Model development and evaluation</dt><dd>Classification, feature engineering, transfer learning, random forests, XGBoost, CNNs, Transformers, graph neural networks and model interpretation</dd>
+<dt>Programming and ML tools</dt><dd>Python, SQL, R, NumPy, pandas, scikit-learn, PyTorch, TensorFlow, Keras and PyTorch Geometric</dd>
+<dt>Time-series forecasting</dt><dd>Multi-horizon prediction, quantile regression, deep ensembles, evidential regression and conformal calibration</dd>
+<dt>Computer vision and language</dt><dd>Image classification, OCR, speech transcription and text summarization with OpenCV, Whisper and Hugging Face</dd>
+<dt>Healthcare AI</dt><dd>Medical image analysis, sensor time series, multimodal learning, MONAI, NiBabel, SHAP and Grad-CAM</dd>
 </dl></div></section>
 <section id="education" class="block"><div class="wrap split"><h2>Education &amp; credentials</h2><div>
-<div class="date">2023 – 2024</div><h3>Postgraduate Diploma in Bioinformatics</h3><strong>Gujarat Technological University</strong>
+<div class="date">2023 – 2024</div><h3>PG Informatics</h3><strong>Gujarat Technological University</strong>
 <p>First class with distinction, ranked second in the 2024 class. Coursework included statistics, Python, cloud computing, data mining and visualization.</p>
 <details open><summary>Course certificates</summary><ul class="courses">
 <li><a href="https://coursera.org/verify/HDM8DK6GTZHL">Multivariate calculus</a></li>
@@ -147,9 +152,9 @@
 <details><summary>Presentations and workshops</summary><ul><li>ACM IKDD CODS 2026 · First-author poster selection for antimicrobial resistance research</li><li>CDBBI 2025 · Poster on multimodal breast cancer classification</li><li>HealthX 2026 · Diagnostics and digital health</li><li>GenAI-Health 2026 · Generative AI in healthcare</li><li>IEEE Signal Processing Society and PDEU · Machine learning for biomedical signals and computer vision</li></ul></details>
 </div></div></section>
 <section id="contact" class="block"><div class="wrap split">
-<h2>Get in touch</h2><div><p>I’m interested in time-series forecasting roles and Applied Scientist positions in AI and machine learning. You can reach me at</p>
+<h2>Get in touch</h2><div><p>I’m looking for roles where I can develop and evaluate ML algorithms, build time-series forecasts or apply machine learning to healthcare and medicine.</p>
 <div class="email"><a href="mailto:sanketjudal@gmail.com">sanketjudal@gmail.com</a><button class="icon" id="copyEmail" aria-label="Copy email address" title="Copy email address"><svg><use href="#copy"/></svg></button></div><div role="status" id="notice"></div>
-<div class="actions"><a class="button primary" download href="Sanket-Chaudhary-Resume.pdf"><svg><use href="#file"/></svg>Download résumé</a><a href="https://github.com/Sanket10j">GitHub</a><a href="https://www.linkedin.com/in/sanket-judal-5b109a205/">LinkedIn</a></div>
+<div class="actions"><a class="button primary" download href="Sanket-Chaudhary-Resume.pdf?v=20261224"><svg><use href="#file"/></svg>Download résumé</a><a href="https://github.com/Sanket10j">GitHub</a><a href="https://www.linkedin.com/in/sanket-judal-5b109a205/">LinkedIn</a></div>
 </div></div></section>
 </main>
 <footer class="wrap row"><span>© 2026 Sanket M. Chaudhary</span><a href="https://github.com/Sanket10j/sanket10j.github.io"><svg><use href="#git"/></svg>Portfolio repository</a><a href="#about">Back to top</a></footer>

@@ -86,6 +86,6 @@ function card(canvas,index){
  }
 }
 const canvases=[...document.querySelectorAll('.art canvas')];
-const observer=new ResizeObserver(entries=>entries.forEach(({target})=>card(target,canvases.indexOf(target))));
+const observer=new ResizeObserver(entries=>entries.forEach(({target})=>card(target,Number(target.dataset.art))));
 canvases.forEach(c=>observer.observe(c));
 })();
