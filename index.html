@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sanket M. Chaudhary | Machine Learning, Forecasting &amp; Healthcare AI</title>
-<meta name="description" content="Explore Sanket M. Chaudhary’s ML projects in classification, document processing, time-series forecasting and healthcare AI. See code, results and résumé.">
+<meta name="description" content="Sanket M. Chaudhary’s applied machine learning projects in time-series forecasting, healthcare and computer vision. Explore the methods, results and code.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="700Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css?v=3">
@@ -13,7 +13,7 @@
 <script defer src="art.js?v=3"></script>
 <link rel="canonical" href="https://sanket10j.github.io/">
 <meta property="og:title" content="Sanket M. Chaudhary | Machine Learning, Forecasting &amp; Healthcare AI">
-<meta property="og:description" content="Machine learning projects with code and results, from document analysis and forecasting to medical image classification.">
+<meta property="og:description" content="Sanket M. Chaudhary’s applied machine learning projects in time-series forecasting, healthcare and computer vision. Explore the methods, results and code.">
 <meta property="og:url" content="https://sanket10j.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sanket10j.github.io/avatar.webp">
@@ -49,7 +49,7 @@
 <div class="location"><svg><use href="#pin"/></svg>Gandhinagar, India</div>
 <h1>Hi, I’m <span>Sanket<svg viewBox="0 0 260 28" preserveAspectRatio="none" aria-hidden="true"><path d="M3 19Q105 -3 257 13Q114 7 11 25Z" fill="currentColor" stroke="none"/></svg></span>.</h1>
 <div class="role">Applied machine learning</div>
-<p>I build and test models for <strong>images, text and sensor data</strong>. I’ve automated document processing, improved the reliability of glucose forecasts and compared algorithms for medical image classification.</p>
+<p>I build machine learning models for <strong>time-series forecasting</strong> and <strong>computer vision</strong>. In healthcare, I use these methods to predict changes in blood glucose and identify patterns in medical images.</p>
 <div class="actions"><a class="button primary" href="Sanket-Chaudhary-Resume.pdf?v=20261224" target="_blank" rel="noopener"><svg><use href="#file"/></svg>View résumé</a><a href="#projects" class="button">Explore projects</a></div>
 <div class="social"><a href="https://github.com/Sanket10j"><svg><use href="#git"/></svg>GitHub</a><a href="https://www.linkedin.com/in/sanket-judal-5b109a205/"><svg><use href="#linkedin"/></svg>LinkedIn</a><a href="mailto:sanketjudal@gmail.com"><svg><use href="#mail"/></svg>Email</a></div>
 </div>
@@ -74,20 +74,15 @@
 <div class="sectionhead"><h2>Selected projects</h2><div class="filters" role="group" aria-label="Filter projects" hidden><button data-filter="all" aria-pressed="true">All</button><button data-filter="ml" aria-pressed="false">ML algorithms</button><button data-filter="forecast" aria-pressed="false">Forecasting</button><button data-filter="health" aria-pressed="false">Healthcare AI</button></div></div>
 <p class="sr" id="projectCount" role="status"></p>
 <div class="projects">
-<article id="documents" data-type="ml"><div class="art" aria-hidden="true"><canvas data-art="4"></canvas></div>
-<div><div class="category">Computer vision &amp; language</div><h3>From legal PDFs and videos to searchable text</h3>
-<p>At Claw Legaltech, I automated the extraction, translation and summarization of legal PDFs. I also built a video summarizer that captures text shown on screen as well as what people say.</p>
-<div class="tags"><span>OCR</span><span>Whisper</span><span>Hugging Face</span></div>
-<details><summary>Pipeline details</summary><p>For documents, I turned regional-language PDFs into English summaries and saved the results as structured CSV records. For videos, I combined Whisper transcripts with text recognized in individual frames so the summary could include details that speakers never read aloud.</p></details>
-<a class="code" href="https://github.com/Sanket10j/PDF-Documents-Extraction-translation-Multimodal-Video-Summarization-Pipelines"><svg><use href="#git"/></svg>View code</a>
-</div></article>
-<article id="glucose" data-type="forecast health"><div class="art" aria-hidden="true"><canvas data-art="0"></canvas></div>
+<article id="glucose" data-type="ml forecast health"><div class="art" aria-hidden="true"><canvas data-art="0"></canvas></div>
 <div><div class="category">Time-series forecasting</div><h3>Glucose forecasting and risk alerts</h3>
-<p>I changed how a Transformer learns from forecast errors and estimates uncertainty at each horizon. Together, these changes reduced <strong>average calibration error by 57%</strong> compared with the original model in my experiments. I also saw fewer false alarms for high and low glucose.</p>
-<div class="tags"><span>Transformers</span><span>Quantile regression</span><span>Conformal calibration</span></div>
-<details><summary>Model details</summary>
-<p>The original Gaussian mixture model used a shared variance across forecast horizons. I let the model learn a variance for each horizon and combined joint and per-horizon negative log-likelihood in the training loss.</p>
-<p>I compared the proportion of readings inside each prediction interval with the width of that interval. This helped me distinguish useful uncertainty estimates from intervals that simply covered a very wide range.</p>
+<p>I trained a Transformer on continuous glucose monitor readings to forecast blood glucose at several points over the next hour. The model estimates the risk of low or high glucose so it can flag a potential event before it happens.</p>
+<p>I let the model estimate uncertainty separately for each forecast time and changed the training loss to score both individual readings and the full sequence. In my experiments, this reduced <strong>average calibration error by 57%</strong> compared with the original model and produced fewer false alarms.</p>
+<div class="tags"><span>Transformers</span><span>Gaussian mixtures</span><span>Conformal calibration</span></div>
+<details><summary>How I measured uncertainty</summary>
+<p>I used each person’s recent glucose history to make a series of forecasts. The original Gaussian mixture model shared one variance across all forecast times. With a separate variance at each step, the model could express more uncertainty at 60 minutes than at 15. My training objective combined joint and marginal negative log-likelihood.</p>
+<p>To check calibration, I measured how often observed readings fell inside the predicted ranges and compared that with the intended coverage. I also checked the width of those ranges. A very wide range can cover most observations while telling us little about what comes next.</p>
+<p>I explored evidential regression, Monte Carlo dropout, deep ensembles, quantile regression and Tube Loss. I also tested rolling and adaptive conformal calibration to adjust prediction intervals as new readings arrived.</p>
 <div class="demo"><label for="horizon">Illustrative forecast <output for="horizon">30 minutes</output></label>
 <svg viewBox="0 0 360 118" role="img" aria-label="Example forecast with a shaded prediction interval that widens over time">
 <path d="M4 20H355M4 62H355M4 104H355" stroke="currentColor" opacity=".13" stroke-width="1"/>
@@ -96,28 +91,48 @@
 <path d="M133 7V112" stroke="currentColor" opacity=".45" stroke-dasharray="3 4"/><circle id="end" r="4" fill="currentColor"/></svg>
 <input id="horizon" type="range" min="15" max="60" value="30" step="5" aria-label="Forecast horizon in minutes">
 <small>Move the slider to see how the shaded range can widen over longer horizons. This example uses simulated readings.</small></div>
-<p>The alert logic uses the forecast probability of low or high glucose. The example above illustrates uncertainty and does not represent clinical performance.</p></details>
+</details>
 <a class="code" href="https://github.com/Sanket10j/Uncertainty_Aware_Glucose_Forecasting" title="Only collaborators can open this repository"><svg><use href="#git"/></svg>Private repository</a>
 <a class="code request" href="mailto:sanketjudal@gmail.com?subject=Glucose%20forecasting%20code%20access"><svg><use href="#mail"/></svg>Request code access</a>
 </div></article>
+<article id="documents" data-type="ml"><div class="art" aria-hidden="true"><canvas data-art="4"></canvas></div>
+<div><div class="category">Computer vision &amp; language</div><h3>Summarizing multilingual legal documents and videos</h3>
+<p>At Claw Legaltech, I built two pipelines. One turned regional-language legal PDFs into English summaries and saved the results in a CSV file. The other combined speech and on-screen text into a single video summary.</p>
+<p>I used optical character recognition (OCR) to read printed text, Whisper to transcribe speech, and Hugging Face models and external APIs for the document workflow.</p>
+<div class="tags"><span>OCR</span><span>Whisper</span><span>Hugging Face</span></div>
+<details><summary>How the pipelines worked</summary>
+<p>For each PDF, I extracted the text, translated it into English, generated a summary and appended a record to the CSV. This gave reviewers a single file they could search across documents.</p>
+<p>For video, I summarized the transcript and the text extracted from individual frames, then combined both summaries. This preserved information that appeared on screen even when the speaker never read it aloud.</p></details>
+<a class="code" href="https://github.com/Sanket10j/PDF-Documents-Extraction-translation-Multimodal-Video-Summarization-Pipelines"><svg><use href="#git"/></svg>View code</a>
+</div></article>
 <article id="alzheimers" data-type="ml health"><div class="art" aria-hidden="true"><canvas data-art="2"></canvas></div>
-<div><div class="category">Multimodal learning</div><h3>Comparing classifiers for Alzheimer’s disease</h3>
-<p>I compared random forests and XGBoost with a neural network that learns how much weight to give MRI scans and genetic data for each prediction.</p>
-<div class="tags"><span>3D ResNet</span><span>MONAI</span><span>XGBoost</span><span>SHAP</span></div>
-<details><summary>Model details</summary><p>I fine-tuned a MedicalNet 3D ResNet-10 to extract MRI features and used PLINK, principal component analysis and an autoencoder to represent genetic variants.</p><p>I tested these approaches on data from the Alzheimer’s Disease Neuroimaging Initiative. I used FastSurfer to study brain structure and explored SHAP and Grad-CAM to see which inputs influenced the predictions.</p></details>
+<div><div class="category">Multimodal learning</div><h3>Combining MRI and genetic data for Alzheimer’s classification</h3>
+<p>I built a classifier using brain MRI scans and genetic data from the Alzheimer’s Disease Neuroimaging Initiative (ADNI). I wanted to know whether a model should give the same weight to both sources for every person.</p>
+<p>I compared random forests and XGBoost trained on combined features with a gated neural network that learns how much to rely on each source for each prediction.</p>
+<div class="tags"><span>MONAI</span><span>3D ResNet-10</span><span>PLINK</span><span>XGBoost</span></div>
+<details><summary>How I combined the data</summary>
+<p>I preprocessed T1-weighted scans with MONAI and fine-tuned a MedicalNet 3D ResNet-10 to extract features from the full MRI volume. I also used FastSurfer to examine structural changes in the brain.</p>
+<p>For the genetic data, I used PLINK to process single-nucleotide variants, then explored principal component analysis and a denoising autoencoder to represent them with fewer features.</p>
+<p>The Gated Multimodal Unit (GMU) learned to weight the MRI and genetic features for each case. I explored SHAP and Grad-CAM to examine which features and image regions influenced predictions.</p></details>
 <a class="code" href="https://github.com/Sanket10j/Multimodal-MRI-Genetic-Fusion-for-Early-Alzheimer-s-Detection"><svg><use href="#git"/></svg>View code</a>
 </div></article>
 <article id="resistance" data-type="ml health"><div class="art" aria-hidden="true"><canvas data-art="1"></canvas></div>
-<div><div class="category">Graph learning</div><h3>Predicting antimicrobial resistance</h3>
-<p>I compared graph classifiers and examined which features influenced their predictions. This work was selected for a first-author poster at ACM IKDD CODS 2026.</p>
-<div class="tags"><span>Graph neural networks</span><span>Feature fusion</span><span>Interpretability</span></div>
-<details><summary>Model details</summary><p>I used feature attribution to examine model behavior. An important feature can help explain a prediction, but it needs independent validation before it can be considered a biomarker.</p></details>
+<div><div class="category">Graph learning</div><h3>Predicting antimicrobial resistance with graph models</h3>
+<p>I studied whether graph neural networks could predict antimicrobial resistance from genomic data. I compared two model families, graph convolutional networks (GCNs) and GraphSAGE, and examined what influenced their predictions.</p>
+<p>I used SHAP and Integrated Gradients to interpret the models. This work was selected for a <strong>first-author poster at ACM IKDD CODS 2026</strong>.</p>
+<div class="tags"><span>GCN</span><span>GraphSAGE</span><span>SHAP</span><span>Integrated Gradients</span></div>
+<details><summary>What the models could explain</summary>
+<p>The graph models used attention-based pooling to summarize information for classification. I examined feature contributions to see which inputs carried the most weight in a given prediction.</p>
+<p>These explanations describe model behavior. Any potential biomarker would still need independent validation.</p></details>
 <a class="code" href="https://github.com/Sanket10j/amr-unitig-graphs"><svg><use href="#git"/></svg>View code</a></div></article>
 <article id="dissertation" data-type="ml health"><div class="art" aria-hidden="true"><canvas data-art="3"></canvas></div>
-<div><div class="category">Transfer learning</div><h3>Breast cancer classification across imaging methods</h3>
-<p>I tested whether a classifier should combine ultrasound and mammography features before making a prediction or combine the predictions of two separate models.</p>
-<div class="tags"><span>RadImageNet</span><span>Convolutional networks</span></div>
-<details><summary>Model details</summary><p>I fine-tuned networks pretrained on medical images and tested transfer learning on separate ultrasound and thermal imaging datasets. I presented the work as a poster at CDBBI 2025.</p></details>
+<div><div class="category">Transfer learning</div><h3>Breast cancer classification with ultrasound and mammography</h3>
+<p>For my PG Informatics dissertation at Gujarat Technological University, I compared two ways to combine ultrasound images and mammograms. I tested feature-level fusion, which combines image features before classification, and decision-level fusion, which combines predictions from two separate classifiers.</p>
+<p>I fine-tuned convolutional neural networks pretrained on RadImageNet, a collection of medical images. I presented the work as a poster at <strong>CDBBI 2025</strong>.</p>
+<div class="tags"><span>RadImageNet</span><span>Transfer learning</span><span>CNNs</span></div>
+<details><summary>How I tested transfer learning</summary>
+<p>I started with networks that had already learned patterns from medical images. Using a public dataset of ultrasound images and mammograms, I preprocessed and augmented the images, fine-tuned the networks and adjusted their hyperparameters for each fusion strategy.</p>
+<p>To explore how well the pretrained models transferred to other imaging settings, I also evaluated them on separate ultrasound and thermal imaging datasets.</p></details>
 <a class="code" href="https://github.com/Sanket10j/Multimodal-Breast-Cancer-Classification-with-Medical-Based-Transfer-Learning"><svg><use href="#git"/></svg>View code</a>
 </div></article>
 </div></div></section>
